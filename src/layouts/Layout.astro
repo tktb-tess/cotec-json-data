@@ -16,32 +16,11 @@ const { frontmatter } = Astro.props;
     <link type='icon' href='/favicon.ico' />
     <meta name='generator' content={Astro.generator} />
 
-    <!-- fonts -->
-    <link
-      rel='preload'
-      as='font'
-      href='https://api.tktb-tess.dev/fonts/Inter/InterVariable.woff2'
-      crossorigin='anonymous'
-    />
-    <link
-      rel='preload'
-      as='font'
-      href='https://api.tktb-tess.dev/fonts/Inter/InterVariable-Italic.woff2'
-      crossorigin='anonymous'
-    />
-    <!-- font-face -->
-    <link
-      rel='stylesheet'
-      href='https://api.tktb-tess.dev/fonts/Inter/font-face.css'
-      crossorigin='anonymous'
-    />
     <title>{frontmatter.title}</title>
   </head>
   <body>
     <header>
-      <h1 id='title'>
-        {frontmatter.title}
-      </h1>
+      <h1 id='title'>{frontmatter.title}</h1>
     </header>
     <main>
       <p class='__back-link'>
@@ -54,7 +33,7 @@ const { frontmatter } = Astro.props;
   </body>
 </html>
 
-<style lang="postcss">
+<style lang='postcss'>
   @reference '../main.css';
 
   @layer components {
