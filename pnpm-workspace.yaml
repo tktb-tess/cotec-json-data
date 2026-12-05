@@ -5,3 +5,5 @@ minimumReleaseAge: 4320
 
 minimumReleaseAgeExclude:
   - '@tktb-tess/*'
+  - '@babel/helper-string-parser@7.29.17'
+  - '@babel/helper-validator-identifier@7.29.17'

@@ -3,6 +3,8 @@
   "compilerOptions": {
     "noUncheckedIndexedAccess": true,
     "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
     "noPropertyAccessFromIndexSignature": true,
     "exactOptionalPropertyTypes": true,
     "noImplicitAny": true,
