@@ -1,5 +1,6 @@
 import { fetchCotec } from './fetch.ts';
 import { cotecToJSON } from './parsing.ts';
+import { replacer } from './funcs.ts';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { filePath, filePathOld } from './const.ts';
 import type { Cotec } from './type.ts';
@@ -17,15 +18,9 @@ async function main() {
 
   if (mode === 'dry') {
     console.log('dry-run mode:');
-    ctcJson.contents.forEach((l) => {
-      console.log('id:', l.id);
-      console.log('creator:', l.creator.join(', '));
-      console.log('name:', l.name.join(', '));
-      console.log('description:', l.desc.join(''));
-      console.log('');
-    });
+    console.log(JSON.stringify(ctcJson, replacer, 2));
     console.log('all tasks were finished');
-    process.exit();
+    return;
   }
 
   const prev = await readFile(filePath, { encoding: 'utf-8' })
@@ -34,17 +29,17 @@ async function main() {
 
   if (prev && prev.metadata.lastUpdate === ctcJson.metadata.lastUpdate) {
     console.log('no update exists. exit');
-    process.exit();
+    return;
   }
 
-  const json = JSON.stringify(ctcJson, null, 2);
+  const json = JSON.stringify(ctcJson, replacer, 2);
   await mkdir('./public/out', { recursive: true });
 
   if (mode === 'preserve-old') {
     console.log(`preserve-old mode: skip to copy previous json`);
   } else if (prev) {
     console.log(`copying from ${filePath} to ${filePathOld}...`);
-    await writeFile(filePathOld, JSON.stringify(prev));
+    await writeFile(filePathOld, JSON.stringify(prev, null, 2));
   } else {
     console.log("previous json doesn't exist");
   }

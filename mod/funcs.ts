@@ -45,13 +45,19 @@ function removeDoubling<T extends {}>(arr: readonly T[]) {
   return result;
 }
 
-const encoder = new TextEncoder();
+function replacer(_key: string, value: unknown): unknown {
+  if (Array.isArray(value) && value.length === 0) {
+    return;
+  }
+
+  return value;
+}
 
 async function getId(content: unknown) {
-  const json = JSON.stringify(content);
-  const encoded = encoder.encode(json);
+  const json = JSON.stringify(content, replacer);
+  const encoded = Buffer.from(json, 'utf-8');
   const hash = await crypto.subtle.digest('SHA-1', encoded);
   return Buffer.from(hash).toString('base64url');
 }
 
-export { getId, removeDoubling, getCodePoints, strictAt };
+export { getId, removeDoubling, getCodePoints, strictAt, replacer };
