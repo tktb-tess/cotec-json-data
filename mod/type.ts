@@ -52,23 +52,25 @@ export interface CotecContent {
   kanji: string[];
   desc: string[];
   creator: string[];
-  period?: string;
-  site?: { name?: string; url: string }[];
-  twitter?: string[];
-  dict?: string[];
-  grammar?: string[];
-  world?: string[];
-  category?: { name: string; content?: string }[];
+  period?: string | undefined;
+  site?: { name?: string | undefined; url: string }[];
+  twitter?: string[] | undefined;
+  dict?: string[] | undefined;
+  grammar?: string[] | undefined;
+  world?: string[] | undefined;
+  category?: { name: string; content?: string | undefined }[];
   moyune?: MoyuneClass[];
-  clav3?: {
-    dialect: string;
-    language: string;
-    family: string;
-    creator: string;
-  };
-  part?: string;
-  example?: string[];
-  script?: string[];
+  clav3?:
+    | {
+        dialect: string;
+        language: string;
+        family: string;
+        creator: string;
+      }
+    | undefined;
+  part?: string | undefined;
+  example?: string[] | undefined;
+  script?: string[] | undefined;
 }
 
 export interface Cotec {

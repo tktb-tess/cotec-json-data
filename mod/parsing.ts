@@ -61,12 +61,12 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
   let desc: string[] = [];
   let creator: string[] = [];
   let period: string | undefined;
-  let site: { name?: string; url: string }[] = [];
+  let site: { name?: string | undefined; url: string }[] = [];
   let twitter: string[] = [];
   let dict: string[] = [];
   let grammar: string[] = [];
   let world: string[] = [];
-  let category: { name: string; content?: string }[] = [];
+  let category: { name: string; content?: string | undefined }[] = [];
   let moyune: MoyuneClass[] = [];
   let clav3:
     | {
@@ -132,7 +132,7 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
           throw TypeError(
             `parse error: site.url is empty\nrow: ${row.join(', ')}`,
           );
-        site.push({ name: name || undefined, url });
+        site.push({ name: name?.trim() || undefined, url: url.trim() });
       }
     }
   }
@@ -183,7 +183,10 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
           throw TypeError(`name is nullable\nrow: ${row.join(', ')}`);
         }
 
-        category.push({ name, content: content || undefined });
+        category.push({
+          name: name.trim(),
+          content: content?.trim() || undefined,
+        });
       }
     }
   }
@@ -315,17 +318,17 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
     desc,
     creator,
     period,
-    site: site.length > 0 ? site : undefined,
-    twitter: twitter.length > 0 ? twitter : undefined,
-    dict: dict.length > 0 ? dict : undefined,
-    grammar: grammar.length > 0 ? grammar : undefined,
-    world: world.length > 0 ? world : undefined,
-    category: category.length > 0 ? category : undefined,
-    moyune: moyune.length > 0 ? moyune : undefined,
+    site,
+    twitter,
+    dict,
+    grammar,
+    world,
+    category,
+    moyune,
     clav3,
     part,
-    example: example.length > 0 ? example : undefined,
-    script: script.length > 0 ? script : undefined,
+    example,
+    script,
   } satisfies Omit<CotecContent, 'id'>;
 
   const id = await getId(pre);
@@ -338,9 +341,9 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
 export async function cotecToJSON(raw: string): Promise<ReadonlyDeep<Cotec>> {
   console.log('start parsing...');
 
-  const parsedData = Papa.parse<string[]>(raw, { header: false }).data;
-  const metaDataRows = parsedData.slice(0, 3);
-  const contentRows = parsedData.slice(3, -1);
+  const table = Papa.parse<string[]>(raw, { header: false }).data;
+  const metaDataRows = table.slice(0, 3);
+  const contentRows = table.slice(3, -1);
 
   console.log('parsing metadata...');
 
@@ -351,7 +354,8 @@ export async function cotecToJSON(raw: string): Promise<ReadonlyDeep<Cotec>> {
 
   // messier, name, kanji, desc, creator, period, site, twitter, dict, grammar, world, category, moyune, cla, part, example, script
   const contents = await Promise.all(contentRows.map(parseRow));
-  const sorted = contents.toSorted((a, b) => {
+
+  contents.sort((a, b) => {
     const [aCres, bCres] = [a.creator[0], b.creator[0]];
 
     if (!aCres && !bCres) {
@@ -381,7 +385,7 @@ export async function cotecToJSON(raw: string): Promise<ReadonlyDeep<Cotec>> {
   });
 
   // 重複を消す
-  const removedDoubling = removeDoubling(sorted);
+  const removedDoubling = removeDoubling(contents);
 
   if (metadata.datasize[0] !== removedDoubling.length) {
     metadata.datasize[0] = removedDoubling.length;
