@@ -18,7 +18,7 @@ async function main() {
 
   if (mode === 'dry') {
     console.log('dry-run mode:');
-    console.log(JSON.stringify(ctcJson, replacer, 2));
+    console.log(JSON.stringify(ctcJson, replacer));
     console.log('all tasks were finished');
     return;
   }
@@ -32,14 +32,14 @@ async function main() {
     return;
   }
 
-  const json = JSON.stringify(ctcJson, replacer, 2);
+  const json = JSON.stringify(ctcJson, replacer);
   await mkdir('./public/out', { recursive: true });
 
   if (mode === 'preserve-old') {
     console.log(`preserve-old mode: skip to copy previous json`);
   } else if (prev) {
     console.log(`copying from ${filePath} to ${filePathOld}...`);
-    await writeFile(filePathOld, JSON.stringify(prev, null, 2));
+    await writeFile(filePathOld, JSON.stringify(prev));
   } else {
     console.log("previous json doesn't exist");
   }
