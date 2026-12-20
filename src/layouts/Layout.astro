@@ -1,5 +1,5 @@
 ---
-import '../main.css';
+import '$/main.css';
 import type { MarkdownLayoutProps } from 'astro';
 
 type Props = MarkdownLayoutProps<{ readonly title: string }>;
@@ -34,7 +34,7 @@ const { frontmatter } = Astro.props;
 </html>
 
 <style lang="postcss">
-  @reference '../main.css';
+  @reference '$/main.css';
 
   @layer components {
     body {
