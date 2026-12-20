@@ -58,14 +58,14 @@ interface CotecMetadata {
   createdDate: string;
   lastUpdate: string;
   jsonLastUpdate: string;
-  license: { 
+  license: {
     name: string;
     content: string;
   };
   advanced: number;
   label: string[];
   type: string[];
-};
+}
 
 interface CotecContent {
   id: string;
@@ -97,12 +97,12 @@ interface CotecContent {
   part?: string;
   example?: string[];
   script?: string[];
-};
+}
 
 interface Cotec {
   metadata: CotecMetadata;
   contents: CotecContent[];
-};
+}
 ```
 
 ### Examples
@@ -134,10 +134,7 @@ interface Cotec {
 {
   "datasize": [785, 17],
   "title": "日本語圏の人工言語の一覧表 Cotec変換済みデータ",
-  "author": [
-    "Author1",
-    "Author2"
-  ],
+  "author": ["Author1", "Author2"],
   "createdDate": "2024-03-09T00:00:00.000Z",
   "lastUpdate": "2025-08-01T02:33:12.782Z",
   "jsonLastUpdate": "2025-08-12T02:36:24.715Z",

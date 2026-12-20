@@ -1,11 +1,11 @@
-import {defineConfig} from 'oxfmt';
+import { defineConfig } from 'oxfmt';
 
 export default defineConfig({
-    ignorePatterns: ['pnpm-lock.yaml'],
-    useTabs: false,
-    tabWidth: 2,
-    singleQuote: true,
-    sortPackageJson: true,
-    sortTailwindcss: true,
-    astro: true,
+  ignorePatterns: ['pnpm-lock.yaml'],
+  useTabs: false,
+  tabWidth: 2,
+  singleQuote: true,
+  sortPackageJson: true,
+  sortTailwindcss: true,
+  astro: true,
 });

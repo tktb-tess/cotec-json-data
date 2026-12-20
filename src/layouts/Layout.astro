@@ -8,37 +8,37 @@ const { frontmatter } = Astro.props;
 ---
 
 <!doctype html>
-<html lang='ja'>
+<html lang="ja">
   <head>
-    <meta charset='utf-8' />
-    <meta name='viewport' content='width=device-width,initial-scale=1' />
-    <meta name='color-scheme' content='light dark' />
-    <link type='icon' href='/favicon.ico' />
-    <meta name='generator' content={Astro.generator} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link type="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
 
     <title>{frontmatter.title}</title>
   </head>
   <body>
     <header>
-      <h1 id='title'>{frontmatter.title}</h1>
+      <h1 id="title">{frontmatter.title}</h1>
     </header>
     <main>
-      <p class='__back-link'>
-        <a href='/.'>戻る</a>
+      <p class="__back-link">
+        <a href="/.">戻る</a>
       </p>
-      <div class='__md-root'>
+      <div class="__md-root">
         <slot />
       </div>
     </main>
   </body>
 </html>
 
-<style lang='postcss'>
+<style lang="postcss">
   @reference '../main.css';
 
   @layer components {
     body {
-      @apply max-xl:flow-root xl:grid bg-side text-text;
+      @apply bg-side text-text max-xl:flow-root xl:grid;
 
       grid-template-areas:
         'h h h'
@@ -64,7 +64,7 @@ const { frontmatter } = Astro.props;
     }
 
     main {
-      @apply px-4 pbe-36 bg-main min-block-lvh;
+      @apply bg-main px-4 pbe-36 min-block-lvh;
       grid-area: m;
     }
 
@@ -73,8 +73,7 @@ const { frontmatter } = Astro.props;
     }
 
     #title {
-      @apply max-sm:text-4xl sm:text-5xl font-extralight font-title 
-        text-balance my-title-mb text-center;
+      @apply font-title my-title-mb text-center font-extralight text-balance max-sm:text-4xl sm:text-5xl;
     }
 
     .__back-link {
