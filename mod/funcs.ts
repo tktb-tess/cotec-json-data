@@ -15,6 +15,7 @@ function strictAt<T extends {}>(array: readonly T[], index: number) {
 }
 
 function getCodePoints(str: string) {
+  // oxlint-disable-next-line
   return [...str].map((s) => {
     const point = s.codePointAt(0);
     if (point == null) {
@@ -41,8 +42,15 @@ function removeDoubling<T extends {}>(arr: readonly T[]) {
   return result;
 }
 
-function replacer(_key: string, value: unknown): unknown {
-  if (Array.isArray(value) && value.length === 0) {
+function replacer(key: string, value: unknown): unknown {
+  if (
+    Array.isArray(value) &&
+    value.length === 0 &&
+    key !== 'name' &&
+    key !== 'kanji' &&
+    key !== 'desc' &&
+    key !== 'creator'
+  ) {
     return;
   }
 
