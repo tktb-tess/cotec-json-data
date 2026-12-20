@@ -51,4 +51,4 @@ async function main() {
   console.log('all tasks were finished');
 }
 
-main();
+await main();

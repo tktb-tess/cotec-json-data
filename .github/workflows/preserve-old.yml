@@ -33,7 +33,7 @@ jobs:
         run: pnpm i --frozen-lockfile
 
       - name: Update conlinguistics-wiki-list-cotec.json (preserve-old)
-        run: pnpm run preserve-old
+        run: pnpm run preserve-old && pnpm oxfmt
 
       - name: Commit & Push
         run: |

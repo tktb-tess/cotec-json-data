@@ -1,9 +1,4 @@
-import type {
-  Cotec,
-  CotecContent,
-  CotecMetadata,
-  MoyuneClass,
-} from './type.ts';
+import type { Cotec, CotecContent, CotecMetadata, MoyuneClass } from './type.ts';
 import { isMoyune } from './type.ts';
 import { strictAt, removeDoubling, getCodePoints, getId } from './funcs.ts';
 import type { ReadonlyDeep } from 'type-fest';
@@ -128,10 +123,7 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
     for (const match of matches) {
       if (match.groups) {
         const { name, url } = match.groups;
-        if (!url)
-          throw TypeError(
-            `parse error: site.url is empty\nrow: ${row.join(', ')}`,
-          );
+        if (!url) throw TypeError(`parse error: site.url is empty\nrow: ${row.join(', ')}`);
         site.push({ name: name?.trim() || undefined, url: url.trim() });
       }
     }
@@ -203,12 +195,7 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
           if (match && match.groups) {
             const { dialect, language, family, creator } = match.groups;
 
-            if (
-              dialect == null ||
-              language == null ||
-              family == null ||
-              creator == null
-            ) {
+            if (dialect == null || language == null || family == null || creator == null) {
               throw TypeError(`CLA code is nullable\nrow: ${row.join(', ')}`);
             }
 
@@ -224,10 +211,7 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
       }
       case 'モユネ分類': {
         if (elem.content) {
-          const parsed = Array.from(
-            elem.content.matchAll(/[A-Z]{3}/g),
-            (r) => r[0],
-          );
+          const parsed = Array.from(elem.content.matchAll(/[A-Z]{3}/g), (r) => r[0]);
           moyune = moyune.concat(parsed.filter((m) => isMoyune(m)));
         }
         break;
@@ -252,12 +236,7 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
     if (match && match.groups) {
       const { dialect, language, family, creator } = match.groups;
 
-      if (
-        dialect == null ||
-        language == null ||
-        family == null ||
-        creator == null
-      ) {
+      if (dialect == null || language == null || family == null || creator == null) {
         throw TypeError(`CLA code is nullable\nrow: ${row.join(', ')}`);
       }
 

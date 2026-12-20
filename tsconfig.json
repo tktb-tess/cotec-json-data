@@ -9,8 +9,12 @@
     "exactOptionalPropertyTypes": true,
     "noImplicitAny": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    "allowJs": true,
+    "checkJs": true,
+    "paths": {
+      "$/*": ["./src/*"]
+    }
   },
-  "include": ["**/*.ts", "**/*.astro", ".astro/types.d.ts"],
-  "exclude": ["dist"]
+  "include": ["src", "mod", "*.config.ts", "*.config.mjs"]
 }

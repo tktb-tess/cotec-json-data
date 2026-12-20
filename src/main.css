@@ -60,8 +60,7 @@
   --default-transition-timing-function: cubic-bezier(0.25, 0, 0.1, 1);
 
   /* contextual-alt, alt-1, l-with-tail, I-with-serif, G-with-spur, alt-eszet, round-quotes-commas */
-  --default-font-feature-settings:
-    'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
+  --default-font-feature-settings: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
 
   --features-tnum: var(--default-font-feature-settings), 'tnum';
   /* tabular-figures */
@@ -88,10 +87,7 @@
     minmax(min(calc(var(--spacing) * --value(integer)), 100%), 1fr)
   );
 
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(--value([*]), 100%), 1fr)
-  );
+  grid-template-columns: repeat(auto-fill, minmax(min(--value([*]), 100%), 1fr));
 }
 
 @utility cols-auto-fit-* {
@@ -129,7 +125,7 @@
 
 @layer base {
   :root {
-    @apply max-sm:text-sm wrap-anywhere hyphens-auto font-sans scheme-light-dark;
+    @apply font-sans wrap-anywhere hyphens-auto scheme-light-dark max-sm:text-sm;
     -webkit-tap-highlight-color: revert;
     font-optical-sizing: auto;
     line-break: strict;
@@ -143,7 +139,7 @@
   }
 
   @supports (word-break: auto-phrase) {
-    @media (width >=40rem) {
+    @media (width >= 40rem) {
       [lang^='ja'] {
         word-break: auto-phrase;
         text-align: justify;
@@ -152,17 +148,17 @@
   }
 
   :where(:disabled, [aria-disabled='true'], [inert]) {
-    @apply opacity-60! pointer-events-none! cursor-default!;
+    @apply pointer-events-none! cursor-default! opacity-60!;
   }
 
   h2,
   h3,
   h4 {
-    @apply font-normal text-accent;
+    @apply text-accent font-normal;
   }
 
   h2 {
-    @apply text-3xl border-s-3 border-be border-current ps-2 pe-4 leading-snug;
+    @apply border-s-3 border-be border-current ps-2 pe-4 text-3xl leading-snug;
   }
 
   h3 {
@@ -187,7 +183,7 @@
 
   h5,
   h6 {
-    @apply font-semibold text-base;
+    @apply text-base font-semibold;
   }
 
   :not(li) > * + :where(p, ul, ol, pre) {
@@ -216,7 +212,7 @@
   }
 
   blockquote {
-    @apply my-4 mx-3 px-3 py-1 border-s-2 border-accent bg-quote-bg;
+    @apply border-accent bg-quote-bg mx-3 my-4 border-s-2 px-3 py-1;
   }
 
   a:where(:any-link:not([aria-disabled='true'])) {
@@ -229,7 +225,7 @@
 
   input:where(:not([type]), [type='text']),
   textarea {
-    @apply font-mono px-1 border border-border rounded;
+    @apply border-border rounded border px-1 font-mono;
   }
 
   button,
@@ -238,44 +234,39 @@
   }
 
   code:where(:not(.astro-code code)) {
-    @apply bg-code-bg rounded px-1 dark:border dark:border-border-2;
+    @apply bg-code-bg dark:border-border-2 rounded px-1 dark:border;
   }
 
   table {
-    @apply inline-max max-inline-full me-auto whitespace-nowrap wrap-normal;
+    @apply me-auto wrap-normal whitespace-nowrap inline-max max-inline-full;
 
     :where(& > thead > tr:last-child) {
-      @apply border-be-3 border-double border-border-2;
+      @apply border-border-2 border-be-3 border-double;
     }
 
     :where(& > :is(thead, tbody) > tr:not(:last-child)) {
-      @apply border-be border-border;
+      @apply border-border border-be;
     }
 
-    :where(
-      &
-        > :is(thead, tbody)
-        > tr
-        > :is(td, th):is(:not(:first-child), .need-border)
-    ) {
-      @apply border-s border-border;
+    :where(& > :is(thead, tbody) > tr > :is(td, th):is(:not(:first-child), .need-border)) {
+      @apply border-border border-s;
     }
 
     :where(td, th) {
-      @apply text-base text-start py-1.25 px-2.5;
+      @apply px-2.5 py-1.25 text-start text-base;
     }
   }
 
   .table-container:has(> table) {
-    @apply overflow-auto max-inline-full my-figure;
+    @apply my-figure overflow-auto max-inline-full;
   }
 
   hr {
-    @apply my-figure mx-auto inline-full max-inline-160 border-border-2;
+    @apply my-figure border-border-2 mx-auto inline-full max-inline-160;
   }
 
   .astro-code {
-    @apply p-4 rounded-lg my-figure;
+    @apply my-figure rounded-lg p-4;
 
     .line {
       @apply inline-block;
