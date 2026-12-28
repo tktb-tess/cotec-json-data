@@ -1,5 +1,5 @@
-import type { Cotec, CotecContent, CotecMetadata, MoyuneClass } from './type.ts';
-import { isMoyune } from './type.ts';
+import type { Cotec, CotecContent, CotecMetadata } from './type.ts';
+import { MoyuneClass } from './type.ts';
 import { strictAt, removeDoubling, getCodePoints, getId } from './funcs.ts';
 import type { ReadonlyDeep } from 'type-fest';
 import Papa from 'papaparse';
@@ -196,7 +196,7 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
             const { dialect, language, family, creator } = match.groups;
 
             if (dialect == null || language == null || family == null || creator == null) {
-              throw TypeError(`CLA code is nullable\nrow: ${row.join(', ')}`);
+              throw TypeError(`CLA code is undefined\nrow: ${row.join(', ')}`);
             }
 
             clav3 = {
@@ -212,7 +212,7 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
       case 'モユネ分類': {
         if (elem.content) {
           const parsed = Array.from(elem.content.matchAll(/[A-Z]{3}/g), (r) => r[0]);
-          moyune = moyune.concat(parsed.filter((m) => isMoyune(m)));
+          moyune = moyune.concat(parsed.filter(MoyuneClass.test));
         }
         break;
       }
@@ -224,7 +224,7 @@ async function parseRow(row: readonly string[]): Promise<CotecContent> {
   // moyune
   if (row[12]) {
     const parsed = Array.from(row[12].matchAll(/[A-Z]{3}/g), (r) => r[0]);
-    moyune = moyune.concat(parsed.filter((m) => isMoyune(m)));
+    moyune = moyune.concat(parsed.filter(MoyuneClass.test));
   }
 
   // clav3

@@ -26,11 +26,15 @@ const moyunes = [
   'FIX',
 ] as const;
 
-export type MoyuneClass = (typeof moyunes)[number];
+type MoyuneClass = (typeof moyunes)[number];
 
-export const isMoyune = (str: string): str is MoyuneClass => {
-  return (moyunes as readonly string[]).includes(str);
+const MoyuneClass = {
+  test: (str: unknown): str is MoyuneClass => {
+    return (moyunes as readonly unknown[]).includes(str);
+  },
 };
+
+export { MoyuneClass };
 
 export interface CotecMetadata {
   datasize: [number, number];

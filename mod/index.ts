@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import { fetchCotec } from './fetch.ts';
 import { cotecToJSON } from './parsing.ts';
 import { replacer } from './funcs.ts';

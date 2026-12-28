@@ -148,7 +148,7 @@
   }
 
   :where(:disabled, [aria-disabled='true'], [inert]) {
-    @apply pointer-events-none! cursor-default! opacity-60!;
+    @apply pointer-events-none! cursor-default! opacity-60;
   }
 
   h2,

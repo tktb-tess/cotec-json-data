@@ -16,5 +16,5 @@
       "$/*": ["./src/*"]
     }
   },
-  "include": ["src", "mod", "*.config.ts", "*.config.mjs"]
+  "include": ["src", "*.config.ts", "*.config.mjs"]
 }
