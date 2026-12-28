@@ -321,6 +321,7 @@ export async function cotecToJSON(raw: string): Promise<ReadonlyDeep<Cotec>> {
   console.log('start parsing...');
 
   const table = Papa.parse<string[]>(raw, { header: false }).data;
+  console.log(table);
   const metaDataRows = table.slice(0, 3);
   const contentRows = table.slice(3, -1);
 
