@@ -2,4 +2,4 @@
 messier,name,kanji,desc,creator,period,site,twitter,dict,grammar,world,category,moyune,cla,part,example,script
 Any,Array[NString],Array[NString],Array[NString],Array[NString],DateRange,Array[Url],Array[Url],Array[NString],Array[NString],Array[NString],"Array[Union[Pair[NString,NString],NString]]",Array[MoyuneClass],Array[LangCode],Any,Array[NString],Array[NString]
 ,ダミー言語,ダミー言語(漢字),ダミー説明1-1;ダミー説明1-2,ダミー作者,710-2026,https://example.com,,,,,,,,,,
-,ダミー言語2,ダミー言語2(漢字),ダミー説明2-1;ダミー説明2-2,ダミー作者2;ダミー作者3,0-9999,サイト:https://example.com/one;サイト2:https://example.com/two;文法:https://example.com/grammar;辞書:https://example.com/dictionary,https://example.com/twitter,,,例の世界,アポステリオリ言語,,,,example,
+,ダミー言語2,ダミー言語2(漢字),ダミー説明2-1;ダミー説明2-2,ダミー作者2;ダミー作者3,0-9999,サイト: https://example.com/one;サイト2: https://example.com/two;文法:https://example.com/grammar;辞書:https://example.com/dictionary,https://example.com/twitter,,,ダミー世界,ダミーカテゴリー,,,,example,

@@ -20,7 +20,7 @@ async function main() {
 
   if (mode === 'dry') {
     console.log('dry-run mode:');
-    console.log(JSON.stringify(ctcJson, replacer));
+    console.log(JSON.stringify(ctcJson, replacer, 2));
     console.log('all tasks were finished');
     return;
   }
