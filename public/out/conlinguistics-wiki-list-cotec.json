@@ -4,8 +4,8 @@
     "title": "日本語圏の人工言語の一覧表 Cotec変換済みデータ",
     "author": ["みかぶる (Mikanixonable)", "かえる (kaeru2193)", "人工言語学Wiki上の記事編集者"],
     "createdDate": "2024-03-09T00:00:00.000Z",
-    "lastUpdate": "2026-12-13T14:24:21.637Z",
-    "jsonLastUpdate": "2026-12-20T03:46:35.975Z",
+    "lastUpdate": "2027-01-01T05:43:46.770Z",
+    "jsonLastUpdate": "2027-01-01T21:31:26.991Z",
     "license": {
       "name": "CC BY-SA 4.0",
       "content": "© みかぶる (Mikanixonable), かえる (kaeru2193), 人工言語学Wiki上の記事編集者 under CC BY-SA 4.0"
@@ -5952,8 +5952,8 @@
       "world": ["仮想世界アルビス"]
     },
     {
-      "id": "TpqR6-bo5O50NARE9XCRXC9bnQA",
-      "name": ["Aemondo (アエモンド語)"],
+      "id": "xeA3TQ1Nmgv-IpxqFvq9EkJ4rGU",
+      "name": ["Aelango (アエラン語)"],
       "kanji": [],
       "desc": ["エスペラントを基盤に、SVO語順固定と標識語で「前方予測性」を高めた国際補助語。"],
       "creator": ["ぴぴ いちろ (PIPI icxiro)", "Twitter: https://x.com/icxiro"],

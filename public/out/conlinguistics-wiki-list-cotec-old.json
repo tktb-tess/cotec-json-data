@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "datasize": [789, 17],
+    "datasize": [790, 17],
     "title": "日本語圏の人工言語の一覧表 Cotec変換済みデータ",
     "author": ["みかぶる (Mikanixonable)", "かえる (kaeru2193)", "人工言語学Wiki上の記事編集者"],
     "createdDate": "2024-03-09T00:00:00.000Z",
-    "lastUpdate": "2026-10-01T03:10:20.156Z",
-    "jsonLastUpdate": "2026-11-01T19:17:27.834Z",
+    "lastUpdate": "2026-12-13T14:24:21.637Z",
+    "jsonLastUpdate": "2026-12-20T03:46:35.975Z",
     "license": {
       "name": "CC BY-SA 4.0",
       "content": "© みかぶる (Mikanixonable), かえる (kaeru2193), 人工言語学Wiki上の記事編集者 under CC BY-SA 4.0"
@@ -4464,6 +4464,17 @@
       "world": ["アルシディア"]
     },
     {
+      "id": "LbRF8JRZ_-PEPNucgcCku7g395k",
+      "name": ["シャルトラフ語"],
+      "kanji": [],
+      "desc": [],
+      "creator": ["shltraf"],
+      "period": "2026/9/25",
+      "dict": ["https://zpdic.ziphil.com/dictionary/shltrafin"],
+      "category": [{ "name": "国際補助語" }],
+      "moyune": ["INT", "CIN", "SON", "LIT", "FIX", "PUB"]
+    },
+    {
       "id": "0bVOw_lSA-ilWDeo-9PSceuDmbY",
       "name": ["22"],
       "kanji": [],
@@ -5719,13 +5730,13 @@
       "twitter": ["https://twitter.com/urigokaihatu", "https://twitter.com/alkalinelithoni"]
     },
     {
-      "id": "3jgYCWC-C0HlgySGtdoWIIzmVuc",
-      "name": ["エレギア語"],
+      "id": "jFdyDpDD_layl8Uj-6K-t_LGMfU",
+      "name": ["イナールズィーラ語"],
       "kanji": [],
-      "desc": [],
+      "desc": ["辞典: https://wfturnip.github.io/website/creative/dictionary/dictionary.html"],
       "creator": ["たーなっぷ"],
       "period": "2023",
-      "site": [{ "url": "https://twitter.com/WFTurnip/status/1722017655165726862" }]
+      "site": [{ "url": "https://wfturnip.github.io/website/creative/dictionary/dictionary.html" }]
     },
     {
       "id": "CqBlyY12aNhPT_mU78RDUF2apb0",
@@ -8103,8 +8114,8 @@
       "clav3": { "dialect": "~", "language": "yh", "family": "~", "creator": "aii" }
     },
     {
-      "id": "uIYGCHic_UUH8gLUH2AgKTg0QkM",
-      "name": ["人工言語マンミノ"],
+      "id": "r61lLArWsoa9gZncQ0nYasnNJ6c",
+      "name": ["萬民語"],
       "kanji": [],
       "desc": [],
       "creator": ["万民語くん"],
